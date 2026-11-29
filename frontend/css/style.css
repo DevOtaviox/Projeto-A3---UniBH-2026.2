@@ -227,3 +227,14 @@ form button:disabled {
     opacity: 0.7;
     cursor: not-allowed;
 }
+
+.link-alternativo {
+    align-self: center;
+    font-size: 13px;
+    color: var(--azul-hover);
+    text-decoration: none;
+}
+
+.link-alternativo:hover {
+    text-decoration: underline;
+}

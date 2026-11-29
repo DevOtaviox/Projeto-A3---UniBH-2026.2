@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgendaAi - Cadastrar estabelecimento</title>
+
+    <!-- mesmo estilo do login -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- ajustes so desta tela -->
+    <link rel="stylesheet" href="css/cadastro.css">
+</head>
+
+<body>
+
+    <main class="login-page">
+
+        <section class="login-brand">
+            <h1>AgendaAi</h1>
+            <p>Seu tempo, bem organizado</p>
+        </section>
+
+        <section class="login-form-area">
+
+            <h1>Cadastrar estabelecimento</h1>
+
+            <form id="form-cadastro" class="cadastro-form">
+
+                <div class="input-group">
+                    <label for="nome">Nome do estabelecimento</label>
+
+                    <input
+                        type="text"
+                        id="nome"
+                        placeholder="Ex.: Barbearia do João"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="endereco">Endereço</label>
+
+                    <input
+                        type="text"
+                        id="endereco"
+                        placeholder="Rua, número, bairro e cidade"
+                        required
+                    >
+                </div>
+
+                <div class="linha-dupla">
+
+                    <div class="input-group campo-tipo">
+                        <label for="tipo-documento">Documento</label>
+
+                        <select id="tipo-documento">
+                            <option value="CPF">CPF</option>
+                            <option value="CNPJ">CNPJ</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group campo-numero">
+                        <label for="documento">Número</label>
+
+                        <input
+                            type="text"
+                            id="documento"
+                            inputmode="numeric"
+                            placeholder="Somente números"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <div class="input-group">
+                    <label for="identificador">Identificador (usado no link de agendamento)</label>
+
+                    <input
+                        type="text"
+                        id="identificador"
+                        placeholder="ex.: barbearia-do-joao"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="email">E-mail de acesso</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="seuemail@exemplo.com"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="senha">Senha</label>
+
+                    <input
+                        type="password"
+                        id="senha"
+                        placeholder="Mínimo de 8 caracteres"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="confirmar-senha">Confirmar senha</label>
+
+                    <input
+                        type="password"
+                        id="confirmar-senha"
+                        placeholder="Repita a senha"
+                        required
+                    >
+                </div>
+
+                <p id="erro" class="erro"></p>
+
+                <button type="submit">Cadastrar</button>
+
+                <a href="index.html" class="link-alternativo">Já tenho conta. Fazer login</a>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/cadastro.js"></script>
+
+</body>
+
+</html>
