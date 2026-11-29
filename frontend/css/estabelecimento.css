@@ -69,32 +69,6 @@
     font-size: 15px;
 }
 
-/* estado sem estabelecimento (botao central) */
-.estado-vazio {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 14px;
-    max-width: 520px;
-    margin: 60px auto;
-    padding: 40px 30px;
-    text-align: center;
-    background: var(--branco, #ffffff);
-    border: 1px solid var(--borda, #dce3e7);
-    border-radius: 12px;
-}
-
-.estado-vazio h2 {
-    font-size: 20px;
-    color: var(--texto, #263238);
-}
-
-.estado-vazio p {
-    margin-bottom: 8px;
-    font-size: 14px;
-    color: var(--cinza, #77838b);
-}
-
 /* cards de informacoes (modo leitura) */
 .card-info {
     max-width: 760px;
@@ -218,4 +192,55 @@
     .card-info {
         padding: 20px;
     }
+}
+
+/* imagem do estabelecimento */
+.imagem-area {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.imagem-preview {
+    width: 160px;
+    height: 160px;
+    border-radius: 12px;
+    border: 1px solid var(--borda, #dce3e7);
+    object-fit: cover;
+    background: var(--fundo, #f5f7f9);
+}
+
+.imagem-vazia {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: var(--cinza, #77838b);
+}
+
+.imagem-acoes {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.dica-imagem {
+    font-size: 13px;
+    color: var(--cinza, #77838b);
+}
+
+.mensagem-imagem {
+    min-height: 18px;
+    margin-top: 14px;
+    font-size: 13px;
+}
+
+.mensagem-imagem.erro {
+    color: #d64545;
+}
+
+.mensagem-imagem.sucesso {
+    color: #23753a;
 }

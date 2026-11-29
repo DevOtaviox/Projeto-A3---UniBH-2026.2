@@ -33,14 +33,14 @@
                     Serviços
                 </a>
 
-                <a href="agendamentos.html" class="menu-item">
-                    Agendamentos
-                </a>
-
                 <a href="estabelecimento.html" class="menu-item active">
                     Estabelecimento
                 </a>
-
+                
+                <a href="agendamentos.html" class="menu-item">
+                    Agendamentos
+                </a>
+                
             </nav>
 
             <div class="sidebar-footer">
@@ -70,7 +70,7 @@
                         <p>Consulte e gerencie as informações do seu negócio.</p>
                     </div>
 
-                    <!-- so aparece quando ja existe um estabelecimento cadastrado -->
+                    <!-- aparece quando os dados terminam de carregar -->
                     <button id="btn-editar" class="btn-principal" type="button" hidden>
                         Alterar informações e horário
                     </button>
@@ -82,21 +82,37 @@
                     Carregando...
                 </p>
 
-                <!-- estado 2: ainda nao existe estabelecimento -->
-                <section id="estado-vazio" class="estado-vazio" hidden>
-
-                    <h2>Você ainda não tem um estabelecimento cadastrado</h2>
-                    <p>Cadastre o seu estabelecimento para começar a receber agendamentos.</p>
-
-                    <button id="btn-cadastrar" class="btn-principal" type="button">
-                        Cadastrar estabelecimento
-                    </button>
-
-                </section>
-
-                <!-- estado 3: estabelecimento cadastrado (modo leitura) -->
+                <!-- estado 2: estabelecimento cadastrado (modo leitura) -->
                 <section id="estado-cadastrado" hidden>
 
+                    <div class="card-info">
+                        <h2 class="titulo-secao">Imagem</h2>
+
+                        <div class="imagem-area">
+
+                            <img id="info-imagem" class="imagem-preview" alt="Imagem do estabelecimento" hidden>
+                            <div id="imagem-vazia" class="imagem-preview imagem-vazia">Sem imagem</div>
+
+                            <div class="imagem-acoes">
+                                <button id="btn-enviar-imagem" class="btn-principal" type="button">
+                                    Enviar imagem
+                                </button>
+
+                                <button id="btn-remover-imagem" class="btn-secundario" type="button" hidden>
+                                    Remover imagem
+                                </button>
+
+                                <p class="dica-imagem">JPEG, PNG ou WebP, até 2 MB.</p>
+                            </div>
+
+                        </div>
+
+                        <!-- campo de arquivo escondido: o botao "Enviar imagem" abre ele -->
+                        <input type="file" id="input-imagem" accept="image/jpeg,image/png,image/webp" hidden>
+
+                        <p id="mensagem-imagem" class="mensagem-imagem"></p>
+                    </div>
+                    
                     <div class="card-info">
                         <h2 class="titulo-secao">Informações</h2>
 
@@ -156,127 +172,6 @@
         </section>
 
     </main>
-
-    <!-- formulario de cadastro do estabelecimento -->
-    <div id="modal-cadastro" class="modal-overlay">
-
-        <div class="modal-content modal-largo">
-
-            <div class="modal-header">
-                <h2>Cadastrar estabelecimento</h2>
-
-                <button id="btn-fechar-cadastro" class="btn-fechar" type="button">
-                    &times;
-                </button>
-            </div>
-
-            <form id="form-cadastro">
-
-                <div class="input-group">
-                    <label for="cad-nome">Nome do estabelecimento</label>
-
-                    <input
-                        type="text"
-                        id="cad-nome"
-                        placeholder="Ex.: Barbearia do João"
-                        required
-                    >
-                </div>
-
-                <div class="input-group">
-                    <label for="cad-endereco">Endereço</label>
-
-                    <input
-                        type="text"
-                        id="cad-endereco"
-                        placeholder="Rua, número, bairro e cidade"
-                        required
-                    >
-                </div>
-
-                <div class="form-row">
-
-                    <div class="input-group">
-                        <label for="cad-tipo-documento">Tipo de documento</label>
-
-                        <select id="cad-tipo-documento">
-                            <option value="CPF">CPF</option>
-                            <option value="CNPJ">CNPJ</option>
-                        </select>
-                    </div>
-
-                    <div class="input-group">
-                        <label for="cad-documento">Número do documento</label>
-
-                        <input
-                            type="text"
-                            id="cad-documento"
-                            inputmode="numeric"
-                            placeholder="Somente números"
-                            required
-                        >
-                    </div>
-
-                </div>
-
-                <div class="input-group">
-                    <label for="cad-identificador">Identificador (usado no link de agendamento)</label>
-
-                    <input
-                        type="text"
-                        id="cad-identificador"
-                        placeholder="ex.: barbearia-do-joao"
-                        required
-                    >
-                </div>
-
-                <p class="dica-modal">Confirme o e-mail e a senha da sua conta para concluir o cadastro.</p>
-
-                <div class="form-row">
-
-                    <div class="input-group">
-                        <label for="cad-email">E-mail da conta</label>
-
-                        <input
-                            type="email"
-                            id="cad-email"
-                            placeholder="seuemail@exemplo.com"
-                            required
-                        >
-                    </div>
-
-                    <div class="input-group">
-                        <label for="cad-senha">Senha da conta</label>
-
-                        <input
-                            type="password"
-                            id="cad-senha"
-                            placeholder="Sua senha"
-                            required
-                        >
-                    </div>
-
-                </div>
-
-                <p id="mensagem-cadastro" class="mensagem-modal"></p>
-
-                <div class="modal-actions">
-
-                    <button id="btn-cancelar-cadastro" class="btn-secundario" type="button">
-                        Cancelar
-                    </button>
-
-                    <button id="btn-salvar-cadastro" class="btn-principal" type="submit">
-                        Cadastrar
-                    </button>
-
-                </div>
-
-            </form>
-
-        </div>
-
-    </div>
 
     <!-- formulario para alterar informacoes e horario -->
     <div id="modal-edicao" class="modal-overlay">
