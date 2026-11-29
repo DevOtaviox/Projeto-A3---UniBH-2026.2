@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgendaAi - Agendar horário</title>
+
+    <link rel="stylesheet" href="css/agendar.css">
+</head>
+
+<body>
+
+    <!-- topo com os dados do estabelecimento -->
+    <header class="topo">
+
+        <div class="topo-conteudo">
+
+            <img id="logo-imagem" class="logo" alt="Imagem do estabelecimento" hidden>
+            <div id="logo-vazio" class="logo logo-vazio">A</div>
+
+            <div class="topo-texto">
+                <h1 id="nome-estabelecimento">Carregando...</h1>
+                <p id="endereco-estabelecimento"></p>
+            </div>
+
+        </div>
+
+    </header>
+
+    <main class="conteudo">
+
+        <!-- mensagem geral (link invalido, estabelecimento nao encontrado, erro) -->
+        <p id="mensagem-geral" class="mensagem-geral" hidden></p>
+
+        <!-- passo 1: servico -->
+        <section id="passo-servico" class="passo" hidden>
+
+            <h2><span class="numero">1</span> Escolha o serviço</h2>
+
+            <div id="lista-servicos" class="lista-servicos"></div>
+
+        </section>
+
+        <!-- passo 2: data e horario -->
+        <section id="passo-data" class="passo" hidden>
+
+            <h2><span class="numero">2</span> Escolha a data e o horário</h2>
+
+            <div class="campo">
+                <label for="data-agendamento">Data</label>
+                <input type="date" id="data-agendamento">
+            </div>
+
+            <p id="mensagem-horarios" class="mensagem-passo"></p>
+
+            <div id="lista-horarios" class="lista-horarios"></div>
+
+        </section>
+
+        <!-- passo 3: dados do cliente -->
+        <section id="passo-dados" class="passo" hidden>
+
+            <h2><span class="numero">3</span> Seus dados</h2>
+
+            <p id="resumo" class="resumo"></p>
+
+            <form id="form-agendamento">
+
+                <div class="campo">
+                    <label for="nome-cliente">Nome</label>
+
+                    <input
+                        type="text"
+                        id="nome-cliente"
+                        placeholder="Seu nome completo"
+                        autocomplete="name"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="telefone-cliente">Telefone</label>
+
+                    <input
+                        type="tel"
+                        id="telefone-cliente"
+                        placeholder="(31) 99999-9999"
+                        autocomplete="tel"
+                        inputmode="numeric"
+                        required
+                    >
+                </div>
+
+                <p id="mensagem-agendamento" class="mensagem-passo erro" role="alert"></p>
+
+                <button id="btn-confirmar" class="botao" type="submit">
+                    Confirmar agendamento
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- tela final: agendamento confirmado -->
+        <section id="tela-sucesso" class="passo sucesso" hidden>
+
+            <div class="sucesso-icone">&#10003;</div>
+
+            <h2>Agendamento confirmado!</h2>
+
+            <p id="sucesso-resumo" class="resumo"></p>
+
+            <button id="btn-novo-agendamento" class="botao" type="button">
+                Fazer outro agendamento
+            </button>
+
+        </section>
+
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/agendar.js"></script>
+
+</body>
+
+</html>
