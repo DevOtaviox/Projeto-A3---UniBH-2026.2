@@ -99,7 +99,7 @@ A API ficará disponível em `http://127.0.0.1:8000`.
 
 Para visualizar e testar as rotas pelo navegador, acesse:
 
-http://127.0.0.1:8000/doc
+http://127.0.0.1:8000/docs
 
 As tabelas do SQLite são criadas na inicialização, caso não existam. O banco fica em `backend/data/agendamento.db`.
 
@@ -172,6 +172,70 @@ As versões abaixo correspondem ao arquivo `backend/requirements.txt`.
 | `app/services/` | Contém as regras de negócio e as operações do sistema. |
 | `app/main.py` | Inicia a aplicação e configura as rotas e o acesso às imagens. |
 | `tests/` | Contém os testes automatizados. |
+
+## Frontend
+
+### Tecnologias utilizadas
+
+O frontend do sistema foi desenvolvido utilizando tecnologias web:
+
+| Tecnologia | Função no projeto |
+| --- | --- |
+| `HTML5` | Estruturação das páginas, formulários, tabelas e elementos da interface. |
+| `CSS3` | Estilização das páginas, cores, posicionamento dos elementos e responsividade. |
+| `JavaScript` | Implementação das funcionalidades, validações, interações e comunicação com a API. |
+
+Não foram utilizados frameworks como React, Angular ou Vue.js no desenvolvimento desta parte do frontend.
+
+### Funcionalidades implementadas
+
+O frontend administrativo possui as seguintes telas:
+
+| Tela | Funcionalidades |
+| --- | --- |
+| Login | Autenticação do proprietário por e-mail e senha, com integração à API. |
+| Tela inicial | Página principal após o login, com navegação entre as funcionalidades do sistema e opção de sair. |
+| Gerenciamento de serviços | Consulta, cadastro, edição, ativação e inativação de serviços. |
+
+### Integração com a API
+
+A comunicação entre o frontend e o backend é realizada por meio de requisições HTTP utilizando JavaScript (`fetch`).
+
+As informações são enviadas e recebidas no formato JSON. Nas funcionalidades que exigem autenticação, o frontend utiliza o token JWT retornado pela API, armazenado no `sessionStorage`, para realizar as requisições protegidas.
+
+As principais operações implementadas no gerenciamento de serviços são:
+
+- `GET /servicos`: consulta os serviços cadastrados.
+- `POST /servicos`: cadastra um novo serviço.
+- `PATCH /servicos/{id_servico}`: atualiza os dados e o status de um serviço.
+
+### Organização do frontend
+
+| Pasta / arquivo | Função |
+| --- | --- |
+| `frontend/index.html` | Página de login. |
+| `frontend/inicio.html` | Tela inicial do sistema. |
+| `frontend/servicos.html` | Tela de gerenciamento de serviços. |
+| `frontend/css/` | Arquivos responsáveis pela estilização das páginas. |
+| `frontend/js/config.js` | Configuração do endereço-base da API. |
+| `frontend/js/` | Arquivos JavaScript responsáveis pelas funcionalidades e integração com a API. |
+
+### Como executar o frontend
+
+Com o backend já iniciado, abra um novo terminal na raiz do projeto e execute:
+
+```bash
+cd frontend
+python -m http.server 5500
+```
+
+O servidor disponibilizará os arquivos do frontend no endereço:
+
+http://127.0.0.1:5500
+
+Para acessar o sistema, abra esse endereço no navegador.
+
+**Importante:** o frontend e o backend utilizam servidores independentes. Portanto, os dois precisam estar em execução para que as funcionalidades integradas à API funcionem corretamente.
 
 ## Testes automatizados
 
