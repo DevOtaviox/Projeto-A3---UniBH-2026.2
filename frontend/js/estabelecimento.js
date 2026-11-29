@@ -119,6 +119,7 @@ async function buscarHorario() {
     try {
         const resposta = await fetch(`${API_BASE_URL}/horario-funcionamento`, {
             method: 'GET',
+            cache: 'no-cache',
             headers: {
                 'Authorization': `Bearer ${token}`
             }
@@ -186,6 +187,7 @@ async function carregarPagina() {
     try {
         const resposta = await fetch(`${API_BASE_URL}/estabelecimentos/me`, {
             method: 'GET',
+            cache: 'no-cache',
             headers: {
                 'Authorization': `Bearer ${token}`
             }
@@ -206,6 +208,7 @@ async function carregarPagina() {
         horarioAtual = await buscarHorario();
 
         exibirInformacoes();
+        exibirImagem();
         mostrarConteudo();
 
     } catch (erro) {

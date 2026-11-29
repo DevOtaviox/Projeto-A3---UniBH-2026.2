@@ -105,6 +105,7 @@ async function carregarServicos() {
     try {
         const resposta = await fetch(`${API_BASE_URL}/servicos`, {
             method: 'GET',
+            cache: 'no-cache',
             headers: {
                 'Authorization': `Bearer ${token}`
             }
@@ -139,6 +140,7 @@ async function carregarAgendamentos() {
 
         const resposta = await fetch(`${API_BASE_URL}/agendamentos`, {
             method: 'GET',
+            cache: 'no-cache',
             headers: {
                 'Authorization': `Bearer ${token}`
             }
