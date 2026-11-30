@@ -1,0 +1,62 @@
+/* ajustes da tela de cadastro (o resto vem do style.css) */
+
+/* o formulario de cadastro tem mais campos, entao fica um pouco mais largo */
+.cadastro-form {
+    max-width: 460px;
+}
+
+/* tipo de documento e numero na mesma linha */
+.linha-dupla {
+    display: flex;
+    gap: 12px;
+}
+
+.campo-tipo {
+    flex: 0 0 120px;
+}
+
+.campo-numero {
+    flex: 1;
+}
+
+/* o style.css so estiliza input, entao o select recebe o mesmo estilo aqui */
+.input-group select {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    background: var(--branco);
+    color: var(--texto);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-group select:focus {
+    border-color: var(--azul-principal);
+    box-shadow: 0 0 0 3px rgba(48, 155, 184, 0.12);
+}
+
+/* link para trocar entre login e cadastro */
+.link-alternativo {
+    align-self: center;
+    font-size: 13px;
+    color: var(--azul-hover);
+    text-decoration: none;
+}
+
+.link-alternativo:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 400px) {
+
+    .linha-dupla {
+        flex-direction: column;
+    }
+
+    .campo-tipo {
+        flex: none;
+    }
+}
