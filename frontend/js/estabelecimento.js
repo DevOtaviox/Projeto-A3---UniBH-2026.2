@@ -36,6 +36,17 @@ const ediFechamento = document.getElementById('edi-fechamento');
 const ediInicioIntervalo = document.getElementById('edi-inicio-intervalo');
 const ediFimIntervalo = document.getElementById('edi-fim-intervalo');
 
+// modal de troca de senha
+const botaoTrocarSenha = document.getElementById('btn-trocar-senha');
+const modalSenha = document.getElementById('modal-senha');
+const formSenha = document.getElementById('form-senha');
+const mensagemSenha = document.getElementById('mensagem-senha');
+const botaoSalvarSenha = document.getElementById('btn-salvar-senha');
+
+const senhaAtual = document.getElementById('senha-atual');
+const senhaNova = document.getElementById('senha-nova');
+const senhaConfirmar = document.getElementById('senha-confirmar');
+
 // dados carregados da api
 let estabelecimentoAtual = null;
 let horarioAtual = null;
@@ -595,6 +606,108 @@ botaoRemoverImagem.addEventListener('click', async () => {
     } catch (erro) {
         mostrarMensagemImagem('Erro ao conectar com o servidor.', 'erro');
         console.error('Erro ao remover imagem:', erro);
+    }
+});
+
+// ---------- troca de senha ----------
+
+// exibe a mensagem do modal de senha (tipo: 'erro' ou 'sucesso')
+function mostrarMensagemSenha(texto, tipo) {
+    mensagemSenha.textContent = texto;
+    mensagemSenha.className = `mensagem-modal ${tipo || ''}`;
+}
+
+// abre o formulario vazio
+botaoTrocarSenha.addEventListener('click', () => {
+    formSenha.reset();
+    mostrarMensagemSenha('', '');
+    modalSenha.classList.add('aberto');
+});
+
+// fecha o formulario
+function fecharModalSenha() {
+    modalSenha.classList.remove('aberto');
+    formSenha.reset();
+    mostrarMensagemSenha('', '');
+}
+
+document.getElementById('btn-fechar-senha').addEventListener('click', fecharModalSenha);
+document.getElementById('btn-cancelar-senha').addEventListener('click', fecharModalSenha);
+
+// fecha ao clicar fora do formulario
+modalSenha.addEventListener('click', (event) => {
+    if (event.target === modalSenha) {
+        fecharModalSenha();
+    }
+});
+
+// envia a troca de senha
+formSenha.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    mostrarMensagemSenha('', '');
+
+    // validacoes antes de enviar (a api valida de novo)
+    if (senhaNova.value.length < 8) {
+        mostrarMensagemSenha('A nova senha deve ter no minimo 8 caracteres.', 'erro');
+        return;
+    }
+
+    if (senhaNova.value !== senhaConfirmar.value) {
+        mostrarMensagemSenha('A confirmacao nao e igual a nova senha.', 'erro');
+        return;
+    }
+
+    if (senhaNova.value === senhaAtual.value) {
+        mostrarMensagemSenha('A nova senha deve ser diferente da atual.', 'erro');
+        return;
+    }
+
+    botaoSalvarSenha.disabled = true;
+
+    try {
+        const resposta = await fetch(`${API_BASE_URL}/auth/senha`, {
+            method: 'PATCH',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify({
+                senha_atual: senhaAtual.value,
+                nova_senha: senhaNova.value
+            })
+        });
+
+        // aqui nao usamos verificarAutenticacao: um 401 pode ser "senha atual incorreta"
+        // e nao sessao expirada
+
+        // 204 = sucesso, sem corpo
+        if (resposta.status === 204) {
+            formSenha.reset();
+            mostrarMensagemSenha('Senha alterada com sucesso!', 'sucesso');
+            botaoSalvarSenha.hidden = true;
+
+            // fecha sozinho depois de um instante
+            setTimeout(() => {
+                botaoSalvarSenha.hidden = false;
+                fecharModalSenha();
+            }, 1500);
+            return;
+        }
+
+        const dados = await obterDados(resposta);
+
+        mostrarMensagemSenha(
+            obterMensagemErro(dados, 'Nao foi possivel alterar a senha.'),
+            'erro'
+        );
+
+    } catch (erro) {
+        mostrarMensagemSenha('Erro ao conectar com o servidor.', 'erro');
+        console.error('Erro ao trocar senha:', erro);
+
+    } finally {
+        botaoSalvarSenha.disabled = false;
     }
 });
 

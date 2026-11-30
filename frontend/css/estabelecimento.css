@@ -244,3 +244,15 @@
 .mensagem-imagem.sucesso {
     color: #23753a;
 }
+
+/* botoes do cabecalho (trocar senha + editar) */
+.page-header-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* mensagem de sucesso do modal de senha */
+.mensagem-modal.sucesso {
+    color: #23753a;
+}

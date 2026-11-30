@@ -70,11 +70,18 @@
                         <p>Consulte e gerencie as informações do seu negócio.</p>
                     </div>
 
-                    <!-- aparece quando os dados terminam de carregar -->
-                    <button id="btn-editar" class="btn-principal" type="button" hidden>
-                        Alterar informações e horário
-                    </button>
-
+                    <div class="page-header-acoes">
+                        <button id="btn-trocar-senha" class="btn-secundario" type="button">
+                            Trocar senha
+                        </button>
+                    
+                        <!-- aparece quando os dados terminam de carregar -->
+                        <button id="btn-editar" class="btn-principal" type="button" hidden>
+                            Alterar informações e horário
+                        </button>
+                    
+                    </div>
+                
                 </div>
 
                 <!-- estado 1: carregando (ou erro ao carregar) -->
@@ -279,6 +286,54 @@
                         Salvar alterações
                     </button>
 
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- formulario para trocar a senha -->
+    <div id="modal-senha" class="modal-overlay">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h2>Trocar senha</h2>
+
+                <button id="btn-fechar-senha" class="btn-fechar" type="button">
+                    &times;
+                </button>
+            </div>
+
+            <form id="form-senha">
+
+                <div class="input-group">
+                    <label for="senha-atual">Senha atual</label>
+                    <input type="password" id="senha-atual" autocomplete="current-password" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="senha-nova">Nova senha</label>
+                    <input type="password" id="senha-nova" autocomplete="new-password" minlength="8" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="senha-confirmar">Confirmar nova senha</label>
+                    <input type="password" id="senha-confirmar" autocomplete="new-password" minlength="8" required>
+                </div>
+
+                <p id="mensagem-senha" class="mensagem-modal"></p>
+
+                <div class="modal-actions">
+                    <button id="btn-cancelar-senha" class="btn-secundario" type="button">
+                        Cancelar
+                    </button>
+
+                    <button id="btn-salvar-senha" class="btn-principal" type="submit">
+                        Salvar senha
+                    </button>
                 </div>
 
             </form>
