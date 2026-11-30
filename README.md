@@ -196,6 +196,15 @@ O frontend administrativo possui as seguintes telas:
 | Login | Autenticação do proprietário por e-mail e senha, com integração à API. |
 | Tela inicial | Página principal após o login, com navegação entre as funcionalidades do sistema e opção de sair. |
 | Gerenciamento de serviços | Consulta, cadastro, edição, ativação e inativação de serviços. |
+| Cadastro | Tela pública para cadastrar um novo estabelecimento (CPF ou CNPJ, e-mail, senha e identificador), acessada por um link na tela de login. |
+| Agendamentos | Consulta dos agendamentos do estabelecimento e cancelamento, utilizando os status `agendado` e `cancelado`. |
+| Estabelecimento | Consulta das informações do negócio, alteração dos dados e do horário de funcionamento, envio, troca e remoção da imagem e troca da senha da conta. |
+
+Também existe uma tela pública, voltada ao cliente final e que não exige login:
+
+| Tela | Funcionalidades |
+| --- | --- |
+| Agendamento do cliente | Acessada pelo link do estabelecimento (`agendar.html?e=identificador`). Permite consultar os serviços disponíveis, escolher um horário livre e agendar informando apenas nome e telefone. |
 
 ### Integração com a API
 
@@ -209,10 +218,25 @@ As principais operações implementadas no gerenciamento de serviços são:
 - `POST /servicos`: cadastra um novo serviço.
 - `PATCH /servicos/{id_servico}`: atualiza os dados e o status de um serviço.
 
+As principais operações implementadas nas demais telas são:
+
+- `POST /estabelecimentos`: cadastra um novo estabelecimento (tela de cadastro).
+- `GET /estabelecimentos/me`: consulta os dados do próprio estabelecimento.
+- `PATCH /estabelecimentos/me`: atualiza os dados do estabelecimento.
+- `GET /horario-funcionamento` e `PUT /horario-funcionamento`: consultam e configuram o horário de funcionamento.
+- `POST /estabelecimentos/me/imagem` e `DELETE /estabelecimentos/me/imagem`: enviam, substituem e removem a imagem.
+- `PATCH /auth/senha`: troca a senha da conta.
+- `GET /agendamentos` e `PATCH /agendamentos/{id}`: consultam e cancelam agendamentos.
+- `GET /estabelecimentos/{identificador}` e `GET /estabelecimentos/{identificador}/servicos`: rotas públicas usadas pela tela de agendamento do cliente.
+
 ### Organização do frontend
 
 | Pasta / arquivo | Função |
 | --- | --- |
+| `frontend/agendamentos.html` | Tela de consulta e cancelamento de agendamentos. |
+| `frontend/agendar.html` | Página pública para o cliente agendar um horário. |
+| `frontend/cadastro.html` | Página pública de cadastro de estabelecimento. |
+| `frontend/estabelecimento.html` | Tela de informações, horário, imagem e senha do estabelecimento. |
 | `frontend/index.html` | Página de login. |
 | `frontend/inicio.html` | Tela inicial do sistema. |
 | `frontend/servicos.html` | Tela de gerenciamento de serviços. |
@@ -234,6 +258,10 @@ O servidor disponibilizará os arquivos do frontend no endereço:
 http://127.0.0.1:5500
 
 Para acessar o sistema, abra esse endereço no navegador.
+
+Para testar a tela pública do cliente, use o identificador do estabelecimento no link, por exemplo:
+
+http://127.0.0.1:5500/agendar.html?e=identificador-do-estabelecimento
 
 **Importante:** o frontend e o backend utilizam servidores independentes. Portanto, os dois precisam estar em execução para que as funcionalidades integradas à API funcionem corretamente.
 
