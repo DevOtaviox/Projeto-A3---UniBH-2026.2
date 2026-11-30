@@ -28,7 +28,7 @@ As principais funcionalidades do backend são:
 - Os agendamentos devem respeitar o funcionamento do estabelecimento, a duração do serviço e os horários já ocupados.
 - Não é permitido criar agendamentos com conflito de horário.
 - Os agendamentos podem ser realizados com até 30 dias de antecedência.
-- O cliente informa nome e telefon para agendar. Não é preciso cadastro.
+- O cliente informa nome e telefone para agendar. Não é preciso cadastro.
 - Os agendamentos utilizam os status `agendado` e `cancelado`.
 - Apenas o proprietário autenticado pode gerenciar os dados, serviços, horários e imagens do próprio estabelecimento.
 
@@ -86,7 +86,7 @@ python -c "import secrets; print(secrets.token_urlsafe(32))"
 
 Substitua `SUA_CHAVE_AQUI` pelo valor gerado.
 
-### 3. Iniciar o servidor
+### 3. Iniciar o servidor backend
 
 Na raiz do projeto:
 
@@ -105,7 +105,28 @@ As tabelas do SQLite são criadas na inicialização, caso não existam. O banco
 
 As imagens enviadas ficam em `backend/uploads/estabelecimentos/` e podem ser acessadas pela rota pública `/uploads/estabelecimentos/<nome-do-arquivo>`.
 
-### 4. Executar os testes
+### 4. Iniciar o servidor frontend
+
+Com o backend já iniciado, abra um novo terminal na raiz do projeto e execute:
+
+```bash
+cd frontend
+python -m http.server 5500
+```
+
+O servidor disponibilizará os arquivos do frontend no endereço:
+
+http://127.0.0.1:5500
+
+Para acessar o sistema, abra esse endereço no navegador.
+
+Para testar a tela pública do cliente, use o identificador do estabelecimento no link, por exemplo:
+
+http://127.0.0.1:5500/agendar.html?e=identificador-do-estabelecimento
+
+Importante: o frontend e o backend utilizam servidores independentes. Portanto, os dois precisam estar em execução para que as funcionalidades integradas à API funcionem corretamente.
+
+### 5. Executar os testes
 
 Com o ambiente virtual ativado, dentro da pasta `backend`:
 
@@ -118,60 +139,6 @@ Para executar todos os arquivos de testes, e verificar a cobertura:
 ```bash
 python -m pytest -v --cov=app --cov-report=term-missing
 ```
-
-## Principais endpoints
-
-| Método | Rota | Função | Autenticação |
-| --- | --- | --- | --- |
-| `POST` | `/estabelecimentos` | Cadastrar estabelecimento | Não |
-| `GET` | `/estabelecimentos/{identificador}` | Consultar dados públicos do estabelecimento | Não |
-| `GET` | `/estabelecimentos/{identificador}/servicos` | Consultar serviços disponíveis ao público | Não |
-| `GET` | `/estabelecimentos/me` | Consultar os dados do próprio estabelecimento | Sim |
-| `PATCH` | `/estabelecimentos/me` | Atualizar os dados do estabelecimento | Sim |
-| `POST` | `/estabelecimentos/me/imagem` | Enviar ou substituir a imagem | Sim |
-| `DELETE` | `/estabelecimentos/me/imagem` | Remover a imagem | Sim |
-| `GET` | `/uploads/estabelecimentos/{arquivo}` | Acessar uma imagem enviada | Não |
-| `POST` | `/servicos` | Cadastrar um serviço | Sim |
-| `GET` | `/servicos` | Listar os serviços do proprietário | Sim |
-| `GET` | `/servicos/{id_servico}` | Consultar um serviço do proprietário | Sim |
-| `PATCH` | `/servicos/{id_servico}` | Atualizar ou ativar/desativar um serviço | Sim |
-
-O backend também possui rotas para login, gerenciamento dos horários de funcionamento e agendamentos. A lista completae os detalhes de cada endpoint estão disponíveis em `/docs`.
-
-## Pacotes Python e suas funções
-
-### Bibliotecas utilizadas
-
-As versões abaixo correspondem ao arquivo `backend/requirements.txt`.
-
-| Pacote | Versão | Função no projeto |
-| --- | --- | --- |
-| `fastapi` | `0.162.0` | Cria as rotas e recebe as requisições da API. |
-| `uvicorn` | `0.54.0` | Executa o servidor do backend. |
-| `SQLAlchemy` | `2.1.6` | Trabalha com as tabelas, consultas e sessões do banco de dados. |
-| `pydantic` | `2.14.1` | Valida os dados recebidos e define os dados das respostas. |
-| `email-validator` | `2.3.0` | Valida os endereços de e-mail. |
-| `python-multipart` | `0.0.34` | Permite receber arquivos enviados em formulários, como as imagens. |
-| `pytest` | `9.2.0` | Executa os testes automatizados. |
-| `pytest-cov` | `7.1.0` | Permite medir a cobertura dos testes. |
-| `httpx2` | `2.16.0` | Biblioteca para requisições HTTP, usada como suporte aos testes da API. |
-| `pwdlib` | `0.3.1` | Gera e verifica hashes de senhas. |
-| `argon2-cffi` | `25.1.0` | Fornece o algoritmo Argon2 usado para proteger as senhas. |
-| `PyJWT` | `2.15.1` | Cria e valida tokens JWT para autenticação. |
-| `python-dotenv` | `1.2.4` | Carrega as configurações do arquivo `.env`. |
-
-### Organização do backend
-
-| Pasta / arquivo | Função |
-| --- | --- |
-| `app/api/` | Contém as rotas HTTP e as dependências usadas na autenticação. |
-| `app/core/` | Guarda as configurações e as funções de segurança. |
-| `app/db/` | Configura o banco SQLite e as sessões do SQLAlchemy. |
-| `app/models/` | Define as tabelas e os relacionamentos do banco. |
-| `app/schemas/` | Valida os dados enviados e retornados pela API. |
-| `app/services/` | Contém as regras de negócio e as operações do sistema. |
-| `app/main.py` | Inicia a aplicação e configura as rotas e o acesso às imagens. |
-| `tests/` | Contém os testes automatizados. |
 
 ## Frontend
 
@@ -244,26 +211,59 @@ As principais operações implementadas nas demais telas são:
 | `frontend/js/config.js` | Configuração do endereço-base da API. |
 | `frontend/js/` | Arquivos JavaScript responsáveis pelas funcionalidades e integração com a API. |
 
-### Como executar o frontend
+## Backend
 
-Com o backend já iniciado, abra um novo terminal na raiz do projeto e execute:
+### Principais endpoints
 
-```bash
-cd frontend
-python -m http.server 5500
-```
+| Método | Rota | Função | Autenticação |
+| --- | --- | --- | --- |
+| `POST` | `/estabelecimentos` | Cadastrar estabelecimento | Não |
+| `GET` | `/estabelecimentos/{identificador}` | Consultar dados públicos do estabelecimento | Não |
+| `GET` | `/estabelecimentos/{identificador}/servicos` | Consultar serviços disponíveis ao público | Não |
+| `GET` | `/estabelecimentos/me` | Consultar os dados do próprio estabelecimento | Sim |
+| `PATCH` | `/estabelecimentos/me` | Atualizar os dados do estabelecimento | Sim |
+| `POST` | `/estabelecimentos/me/imagem` | Enviar ou substituir a imagem | Sim |
+| `DELETE` | `/estabelecimentos/me/imagem` | Remover a imagem | Sim |
+| `GET` | `/uploads/estabelecimentos/{arquivo}` | Acessar uma imagem enviada | Não |
+| `POST` | `/servicos` | Cadastrar um serviço | Sim |
+| `GET` | `/servicos` | Listar os serviços do proprietário | Sim |
+| `GET` | `/servicos/{id_servico}` | Consultar um serviço do proprietário | Sim |
+| `PATCH` | `/servicos/{id_servico}` | Atualizar ou ativar/desativar um serviço | Sim |
 
-O servidor disponibilizará os arquivos do frontend no endereço:
+O backend também possui rotas para login, gerenciamento dos horários de funcionamento e agendamentos. A lista completa e os detalhes de cada endpoint estão disponíveis em `/docs`.
 
-http://127.0.0.1:5500
+### Bibliotecas utilizadas
 
-Para acessar o sistema, abra esse endereço no navegador.
+As bibliotecas e versões correspondem ao `backend/requirements.txt`.
 
-Para testar a tela pública do cliente, use o identificador do estabelecimento no link, por exemplo:
+| Pacote | Versão | Função no projeto |
+| --- | --- | --- |
+| `fastapi` | `0.162.0` | Cria as rotas e recebe as requisições da API. |
+| `uvicorn` | `0.54.0` | Executa o servidor do backend. |
+| `SQLAlchemy` | `2.1.6` | Trabalha com as tabelas, consultas e sessões do banco de dados. |
+| `pydantic` | `2.14.1` | Valida os dados recebidos e define os dados das respostas. |
+| `email-validator` | `2.3.0` | Valida os endereços de e-mail. |
+| `python-multipart` | `0.0.34` | Permite receber arquivos enviados em formulários, como as imagens. |
+| `pytest` | `9.2.0` | Executa os testes automatizados. |
+| `pytest-cov` | `7.1.0` | Permite medir a cobertura dos testes. |
+| `httpx2` | `2.16.0` | Biblioteca para requisições HTTP, usada como suporte aos testes da API. |
+| `pwdlib` | `0.3.1` | Gera e verifica hashes de senhas. |
+| `argon2-cffi` | `25.1.0` | Fornece o algoritmo Argon2 usado para proteger as senhas. |
+| `PyJWT` | `2.15.1` | Cria e valida tokens JWT para autenticação. |
+| `python-dotenv` | `1.2.4` | Carrega as configurações do arquivo `.env`. |
 
-http://127.0.0.1:5500/agendar.html?e=identificador-do-estabelecimento
+### Organização do backend
 
-**Importante:** o frontend e o backend utilizam servidores independentes. Portanto, os dois precisam estar em execução para que as funcionalidades integradas à API funcionem corretamente.
+| Pasta / arquivo | Função |
+| --- | --- |
+| `app/api/` | Contém as rotas HTTP e as dependências usadas na autenticação. |
+| `app/core/` | Guarda as configurações e as funções de segurança. |
+| `app/db/` | Configura o banco SQLite e as sessões do SQLAlchemy. |
+| `app/models/` | Define as tabelas e os relacionamentos do banco. |
+| `app/schemas/` | Valida os dados enviados e retornados pela API. |
+| `app/services/` | Contém as regras de negócio e as operações do sistema. |
+| `app/main.py` | Inicia a aplicação e configura as rotas e o acesso às imagens. |
+| `tests/` | Contém os testes automatizados. |
 
 ## Testes automatizados
 
