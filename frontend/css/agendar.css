@@ -1,0 +1,322 @@
+/* tela publica de agendamento (cliente final) */
+/* usa a mesma paleta das outras telas do AgendaAi */
+:root {
+    --azul-principal: #309BB8;
+    --azul-hover: #267f99;
+    --fundo: #f5f7f9;
+    --branco: #ffffff;
+    --texto: #263238;
+    --cinza: #77838b;
+    --borda: #dce3e7;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* garante que o atributo hidden esconda o elemento */
+[hidden] {
+    display: none !important;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--texto);
+    background: var(--fundo);
+}
+
+/* topo */
+.topo {
+    background: var(--azul-principal);
+    padding: 32px 20px;
+}
+
+.topo-conteudo {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+.logo {
+    flex-shrink: 0;
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    border: 3px solid var(--branco);
+    object-fit: cover;
+    background: var(--branco);
+}
+
+/* quando nao ha imagem, mostra a inicial do nome */
+.logo-vazio {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--azul-principal);
+}
+
+.topo-texto h1 {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--branco);
+}
+
+.topo-texto p {
+    margin-top: 4px;
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--branco);
+}
+
+/* conteudo */
+.conteudo {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 24px 16px 48px;
+}
+
+.mensagem-geral {
+    padding: 28px 20px;
+    text-align: center;
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    font-size: 15px;
+    color: var(--cinza);
+}
+
+/* cada etapa do agendamento */
+.passo {
+    margin-bottom: 20px;
+    padding: 24px 20px;
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+}
+
+.passo h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.numero {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--azul-principal);
+    color: var(--branco);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* servicos */
+.lista-servicos {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.servico-opcao {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+    padding: 16px;
+    text-align: left;
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    font-family: inherit;
+    color: var(--texto);
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.servico-opcao:hover {
+    border-color: var(--azul-principal);
+}
+
+.servico-opcao.selecionado {
+    border-color: var(--azul-principal);
+    background: rgba(48, 155, 184, 0.08);
+    box-shadow: 0 0 0 3px rgba(48, 155, 184, 0.12);
+}
+
+.servico-nome {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.servico-descricao {
+    font-size: 14px;
+    color: var(--cinza);
+}
+
+.servico-meta {
+    display: flex;
+    gap: 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--azul-hover);
+}
+
+/* campos */
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.campo label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.campo input {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    background: var(--branco);
+    color: var(--texto);
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.campo input::placeholder {
+    color: #a0aab0;
+}
+
+.campo input:focus {
+    border-color: var(--azul-principal);
+    box-shadow: 0 0 0 3px rgba(48, 155, 184, 0.12);
+}
+
+/* horarios disponiveis */
+.mensagem-passo {
+    min-height: 18px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    color: var(--cinza);
+}
+
+.mensagem-passo.erro {
+    color: #d64545;
+}
+
+.lista-horarios {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+    gap: 10px;
+}
+
+.horario-opcao {
+    padding: 12px 8px;
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--texto);
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+
+.horario-opcao:hover {
+    border-color: var(--azul-principal);
+}
+
+.horario-opcao.selecionado {
+    background: var(--azul-principal);
+    border-color: var(--azul-principal);
+    color: var(--branco);
+}
+
+/* resumo da escolha */
+.resumo {
+    margin-bottom: 18px;
+    padding: 12px 14px;
+    background: var(--fundo);
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* botao principal */
+.botao {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: var(--azul-principal);
+    color: var(--branco);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.botao:hover {
+    background: var(--azul-hover);
+}
+
+.botao:active {
+    transform: scale(0.98);
+}
+
+.botao:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* tela de sucesso */
+.sucesso {
+    text-align: center;
+}
+
+.sucesso h2 {
+    justify-content: center;
+}
+
+.sucesso-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    background: #e0f5e6;
+    color: #23753a;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+@media (min-width: 640px) {
+
+    .topo {
+        padding: 40px 20px;
+    }
+
+    .passo {
+        padding: 28px 28px;
+    }
+}
