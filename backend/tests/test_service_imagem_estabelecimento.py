@@ -1,7 +1,7 @@
 from pathlib import Path
+from unittest.mock import Mock
 
 import pytest
-
 from app.models.estabelecimento import Estabelecimento
 from app.services.estabelecimento import EstabelecimentoNaoEncontradoError
 from app.services.imagem_estabelecimento import (
@@ -12,6 +12,7 @@ from app.services.imagem_estabelecimento import (
     salvar_imagem_estabelecimento,
     validar_imagem,
 )
+from sqlalchemy.orm import Session
 
 
 def test_validar_imagem_jpeg():
@@ -198,3 +199,20 @@ def test_remover_imagem_estabelecimento_inexistente(sessao_teste):
             999,
             sessao_teste,
         )
+
+def test_remover_imagem_sem_imagem_com_mock():
+    # Cria mock de estabelecimento sem imagem
+    estabelecimento = Mock(spec=Estabelecimento)
+    estabelecimento.imagem = None
+    # Cria mock de sessão do db
+    sessao = Mock(spec=Session)
+    # Define o mock de estabelecimento pra ser retornado quando o service chamar sessao.get()
+    sessao.get.return_value = estabelecimento
+    # Tenta remover a imagem
+    resultado = remover_imagem_estabelecimento(1, sessao)
+    # Resultado esperado e comparações
+    assert resultado is estabelecimento
+    # Verifica se .get() foi executado, e que a chamada recebeu os argumentos corretos
+    sessao.get.assert_called_once_with(Estabelecimento, 1)
+    # Verifica se .commit() não foi executado
+    sessao.commit.assert_not_called()
